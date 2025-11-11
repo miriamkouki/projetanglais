@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlameGuard - Protecting Our tree Together</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --secondary: #FFC107;
+            --dark: #1A3C34;
+            --light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #267349;
+            border-color: #267349;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            color: var(--dark);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            color: var(--dark);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 15px auto;
+        }
+        
+        .mission-section {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .explanation-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .explanation-box {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .explanation-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .explanation-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .services-section {
+            padding: 80px 0;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .logo {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .impact-stats {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+        }
+        
+        .language-switcher {
+            margin-left: 20px;
+        }
+        
+        .language-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .language-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="logo-container">
+                <!-- Logo personnalisé - Remplacez le src par le chemin de votre logo -->
+                <img src="./logo anglais .jpg"  class="logo-img">
+                <a class="navbar-brand" href="#">
+                    <span class="logo">FlameGuard</span>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Our Work</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Get Involved</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="language-btn">EN</button>
+                </div>
+                <a href="#" class="btn btn-primary ms-lg-3">Donate</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Protecting Our trees Together</h1>
+            <p>Join our movement for a sustainable future. Every action counts in the fight against climate change and biodiversity protection.</p>
+            <a href="#" class="btn btn-secondary me-2">Get Involved</a>
+            <a href="#" class="btn btn-primary">Donate Now</a>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <h2 class="section-title">Our Mission</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h3>Creating a Sustainable Future for Generations to Come</h3>
+                    <p>FlameGuard is a non-governmental organization dedicated to environmental protection and the promotion of sustainable development. Founded in 2025, our mission is to promote Renewable energy, develop green innovation and take action to preserve our trees .</p>
+                    <p>We work on concrete projects in reforestation, biodiversity protection, waste reduction, and energy transition. Our approach combines scientific research, field action, and political advocacy.</p>
+                    <a href="#" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="images.jpeg" alt="Our mission" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explanation Section -->
+    <section class="explanation-section">
+        <div class="container">
+            <h2 class="section-title">Why It Matters</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h4>Health Impacts</h4>
+                        <p>Environmental degradation directly affects human health through air pollution, contaminated water, and exposure to toxic chemicals</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h4>Economic Costs</h4>
+                        <p>Climate change and environmental damage cost billions annually in disaster recovery, healthcare, and lost productivity.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h4>Social Justice</h4>
+                        <p>Vulnerable communities bear the heaviest burden of environmental problems, creating inequality and social injustice</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <h4>Biodiversity Loss</h4>
+                        <p>We're losing species at an alarming rate, disrupting ecosystems that provide essential services like pollination and water purification.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Future Generations</h4>
+                        <p>Our actions today determine the quality of life for our children and grandchildren. We have a moral responsibility to protect their future.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="explanation-box">
+                        <div class="explanation-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <h4>Global Stability</h4>
+                        <p>Environmental crises can lead to resource conflicts, migration, and political instability worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Impact Stats -->
+<section class="impact-stats">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label">Volunteers Engaged</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Countries Reached</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Lives Impacted</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <!-- Services Section -->
+<section class="services-section">
+    <div class="container">
+        <h2 class="section-title">Our Focus Areas</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h4>Reforestation</h4>
+                    <p>Restoring forests and ecosystems through large-scale tree planting initiatives and conservation efforts.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h4>Waste Management</h4>
+                    <p>Implementing sustainable waste reduction, recycling programs and circular economy solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h4>Clean Energy</h4>
+                    <p>Promoting renewable energy adoption and supporting communities in transitioning to sustainable power sources.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h4>Water Conservation</h4>
+                    <p>Protecting water resources, ensuring clean water access, and promoting sustainable water management practices.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Environmental Education</h4>
+                    <p>Empowering communities through education programs that raise awareness about environmental protection.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Community Development</h4>
+                    <p>Supporting sustainable livelihoods and community-led initiatives that promote environmental stewardship.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Join Our Mission</h2>
+            <p class="mb-4">Your support can make a difference. Together, we can create a greener and more sustainable future.</p>
+            <a href="#" class="btn btn-secondary me-3">Become a Volunteer</a>
+            <a href="#" class="btn btn-light">Make a Donation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>
+                        <div class="logo-container">
+                            <img src="https://via.placeholder.com/100x35/2E8B57/FFFFFF?text=LOGO" alt="EcoFuture Logo" class="logo-img" style="height: 35px;">
+                            <span class="logo" style="font-size: 1.5rem;">EcoFuture</span>
+                        </div>
+                    </h5>
+                    <p>Non-governmental organization dedicated to environmental protection and the promotion of sustainable development.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Work</a></li>
+                        <li><a href="#">Get Involved</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our Programs</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Reforestation</a></li>
+                        <li><a href="#">Waste Management</a></li>
+                        <li><a href="#">Renewable Energy</a></li>
+                        <li><a href="#">Water Protection</a></li>
+                        <li><a href="#">Environmental Education</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Environment Street, Paris</li>
+                        <li><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope me-2"></i> contact@ecofuture.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EcoFuture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
